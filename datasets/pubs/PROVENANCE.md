@@ -28,7 +28,7 @@ MIT via repository `license.txt` ([license record](/licenses/mit.md)); the scrip
 
 ## Transformation
 
-Converted by [`datasets/pubs/convert.py`](convert.py). Northwind: translate Microsoft's T-SQL install script to MySQL.
+Converted by [`datasets/pubs/convert.py`](convert.py). pubs: translate Microsoft's T-SQL install script to MySQL.
 
 0 identifiers were renamed; the mapping is committed as [`name_map.yaml`](name_map.yaml), written by the converter.
 
