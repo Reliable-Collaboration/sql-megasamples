@@ -1,19 +1,17 @@
 #!/usr/bin/env python3
-"""Northwind: translate Microsoft's T-SQL install script to MySQL.
+"""pubs: translate Microsoft's T-SQL install script to MySQL.
 
 Emits statements in the order the indexing strategy requires (ARCHITECTURE.md section 4) -- tables (primary keys only), then data,
 then secondary indexes, then foreign keys -- rather than in the upstream file's order, so the bulk
 load runs without foreign-key checks and the constraints are validated once at the end.
 
-Record: knowledge/datasets/pubs.md   Decision: knowledge/decisions/mssql-pubs-pubs-conversion-path.md
+Record: knowledge/datasets/pubs.md   Decision: knowledge/decisions/mssql-northwind-pubs-conversion-path.md
 """
 import os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 from megasamples.sources import tsql  # noqa: E402
 
-# CK_Birthdate compares against getdate(); MySQL forbids non-deterministic functions in CHECK.
-DROP_CHECKS = []
-HEADER = """-- Northwind, translated from microsoft/sql-server-samples instpubs.sql by
+HEADER = """-- pubs, translated from microsoft/sql-server-samples instpubs.sql by
 -- datasets/pubs/convert.py. Upstream is MIT; see datasets/pubs/LICENSE.
 SET NAMES utf8mb4;
 SET SESSION foreign_key_checks = 0;
@@ -67,7 +65,7 @@ def comment_out(sql):
 
 def main():
     src, dest, mapfile = sys.argv[1], sys.argv[2], sys.argv[3]
-    statements, name_map, notes = tsql.translate(open(src, encoding="utf-8").read(), drop_checks=DROP_CHECKS, dateformat="mdy")
+    statements, name_map, notes = tsql.translate(open(src, encoding="utf-8").read(), dateformat="mdy")
 
     buckets = {k: [] for k in ("table", "dml", "index", "constraint", "view", "procedure", "trigger")}
     for st in statements:
